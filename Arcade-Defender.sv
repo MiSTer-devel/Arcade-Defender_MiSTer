@@ -115,7 +115,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
 	.buttons(buttons),
  	.status(status),
-	.status_menumask({(mod != mod_jin),(mod == mod_defender),landscape,direct_video}),
+	.status_menumask({((mod != mod_jin) && (mod != mod_mayday) && (mod != mod_colony7)),(mod == mod_defender),landscape,direct_video}),
  	.forced_scandoubler(forced_scandoubler),
  	.gamma_bus(gamma_bus),
  	.direct_video(direct_video),
@@ -325,7 +325,7 @@ always @(posedge clk_48) begin
 end
 
 wire flip = 1'b0;
-wire is_vertical_game = (mod == mod_jin) || (mod == mod_mayday);
+wire is_vertical_game = (mod == mod_jin) || (mod == mod_mayday) || (mod == mod_colony7);
 wire core_flip = is_vertical_game & status[18];
 wire video_rotated;
 
